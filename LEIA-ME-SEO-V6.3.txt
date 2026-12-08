@@ -1,0 +1,8 @@
+YORBIZZ V6.3 — expansão de SEO
+
+Publicar o conteúdo da pasta landingyorbizzcatalogo-main na raiz do site.
+Páginas reais, sem redirecionamento automático. Cada endereço tem conteúdo próprio, canonical próprio, título, descrição, link para a home e hub de soluções.
+A home recebeu somente um link visível no rodapé. O sistema principal não foi modificado.
+O sitemap contém 19 URLs. Após publicar, confira se cada URL retorna HTTP 200 (não um fallback da home) e envie https://yorbizz.com.br/sitemap.xml ao Search Console.
+Os temas são hipóteses relevantes para o produto, não resultados de pesquisa de volume ou concorrência. Não há garantia de indexação ou classificação.
+A integração de Meta/Google Ads não foi ativada; depende dos IDs e configuração de consentimento.

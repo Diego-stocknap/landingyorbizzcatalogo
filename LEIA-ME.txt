@@ -1,12 +1,6 @@
-YORBIZZ LANDING — V6 (29/10/2026)
-
-Correção: todas as seções da V4 foram preservadas.
-A faixa de clientes agora tem um carrossel horizontal de uma linha,
-com animação contínua para a esquerda, logos ligeiramente maiores,
-"Mais estabelecimentos" ao fim e loop sem quebra.
-
-ARQUIVOS: abra index.html para visualizar ou publique todos os arquivos
-desta pasta juntos, mantendo a pasta assets. O HTML único separado
-(yorbizz-landing-v6-completa.html) é autossuficiente.
-
-Não foram alterados dados reais nem o sistema em produção.
+YORBIZZ LANDING — V6.2 SEO (07/12/2026)
+Publique todos os arquivos desta pasta juntos, mantendo assets e os arquivos
+robots.txt, sitemap.xml e 404.html na raiz do domínio yorbizz.com.br.
+O index.html usa arquivos de imagem locais. Não envie somente o HTML isolado.
+Nenhuma alteração no painel, banco de dados ou sistema principal.
+Veja o Guia-SEO-Yorbizz.txt entregue separadamente para configuração do Google.
