@@ -31,6 +31,17 @@
       document.head.appendChild(s);
     }
   }
+  /* YB_SHARED_ADS_CONSENT_V1 */
+  function shareAdsConsent(c) {
+    if (location.origin !== 'https://yorbizz.com.br') return;
+    try {
+      var allowed = c && c.ads === true;
+      document.cookie = 'yb_ads_consent_v1=' + (allowed ? 'granted' : '') +
+        '; Max-Age=' + (allowed ? 15552000 : 0) +
+        '; Domain=yorbizz.com.br; Path=/; Secure; SameSite=Lax';
+    } catch(e) {}
+  }
+  shareAdsConsent(choice);
   if(choice || ADVANCED_GOOGLE) apply(choice); else clearAttribution();
   function emit(name, extra) {
     if(!ADVANCED_GOOGLE && (!choice || (!choice.analytics && !choice.ads))) return;
@@ -87,7 +98,7 @@
     function save(c){
       var hadLoaded=loaded, previous=choice, persisted=false;choice=c;
       try{localStorage.setItem(key,JSON.stringify(c));persisted=true;}catch(e){}
-      apply(c);clearOptionalCookies(c);attribution();panel.hidden=true;details.hidden=true;
+      shareAdsConsent(c);apply(c);clearOptionalCookies(c);attribution();panel.hidden=true;details.hidden=true;
       if(hadLoaded && previous && (previous.analytics!==c.analytics||previous.ads!==c.ads)){
         if(persisted){location.reload();return;}
       }
