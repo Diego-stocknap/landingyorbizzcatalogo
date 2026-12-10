@@ -20,8 +20,47 @@
   window.gtag('consent','default',state(null));
   window.gtag('set','ads_data_redaction',true);
   function clearAttribution(){try{localStorage.removeItem(attrKey);}catch(e){}}
+  // YB_META_PIXEL_V1 — somente eventos explícitos; sem dados de formulário.
+  var YB_META_ID = '1504459387815320';
+  var ybMetaOwned = false, ybMetaGranted = false, ybMetaPageSeen = false;
+  function ybMetaSync(allowed) {
+    try {
+      if (!allowed) {
+        if (ybMetaOwned && ybMetaGranted) {
+          ybMetaGranted = false;
+          window.fbq('consent', 'revoke');
+        }
+        return false;
+      }
+      if (!ybMetaOwned) {
+        // Evita instalar um segundo pixel se houver outra integração na página.
+        if (window.fbq || window._fbq || document.querySelector('script[src*="connect.facebook.net/"]')) return false;
+        var q = function(){q.callMethod ? q.callMethod.apply(q,arguments) : q.queue.push(arguments);};
+        q.push=q;q.loaded=true;q.version='2.0';q.queue=[];q.disablePushState=true;
+        window.fbq=q;window._fbq=q;
+        q('consent','grant');
+        q('set','autoConfig',false,YB_META_ID);
+        q('init',YB_META_ID);
+        var s=document.createElement('script');s.async=true;s.referrerPolicy='origin';
+        s.src='https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(s);
+        ybMetaOwned=true;ybMetaGranted=true;
+      } else if (!ybMetaGranted) {
+        window.fbq('consent','grant');ybMetaGranted=true;
+      }
+      return true;
+    } catch(e) { return false; }
+  }
+  function ybMetaPage(allowed) {
+    if (!ybMetaSync(allowed)) return false;
+    if (!ybMetaPageSeen) {
+      window.fbq('trackSingle',YB_META_ID,'PageView');ybMetaPageSeen=true;
+    }
+    return true;
+  }
   function apply(c) {
     window.gtag('consent','update',state(c));
+    try { if(location.origin==='https://yorbizz.com.br') ybMetaPage(!!(c && c.ads)); } catch(e) {}
     if (!c || !c.ads) clearAttribution();
     if ((ADVANCED_GOOGLE || (c && (c.analytics || c.ads))) && !loaded) {
       loaded = true;
@@ -88,7 +127,7 @@
     panel.innerHTML='<p>Utilizamos cookies opcionais para análise e publicidade. <button type="button" class="yb-privacy" data-choice="privacy">Privacidade</button></p><div class="yb-actions"><button type="button" class="yb-text" data-choice="none">Recusar</button><button type="button" data-choice="all">Aceitar</button></div>';
     document.body.appendChild(panel);panel.hidden=!!choice;
     var details=document.createElement('section');details.id='yb-cookie-details';details.setAttribute('aria-labelledby','yb-cookie-title');details.hidden=true;
-    details.innerHTML='<h2 id="yb-cookie-title">Privacidade e cookies</h2><p>A Yorbizz usa armazenamento local para lembrar sua escolha. Com autorização, ferramentas do Google podem medir acessos e campanhas; outras tags de publicidade, se configuradas, também dependem de autorização. Você pode navegar sem aceitar cookies opcionais.</p><p>'+ (ADVANCED_GOOGLE?'O Google pode receber sinais limitados sem cookies quando o consentimento é negado. ':'') +'Você pode alterar sua decisão a qualquer momento. Contato: <a style="color:#b9ff66;text-decoration:underline" href="https://wa.me/5532991552414">Falar com a Yorbizz</a>.</p><label><input type="checkbox" id="yb-analytics"> Análise de acessos</label><label><input type="checkbox" id="yb-ads"> Publicidade e medição de campanhas</label><div class="yb-actions"><button type="button" class="yb-text" data-choice="none">Recusar opcionais</button><button type="button" data-choice="save">Salvar escolhas</button><button type="button" class="yb-text" data-choice="close">Fechar</button></div>';
+    details.innerHTML='<h2 id="yb-cookie-title">Privacidade e cookies</h2><p>A Yorbizz usa armazenamento local para lembrar sua escolha. Com autorização, Google e Pixel da Meta podem medir acessos e campanhas; a Meta também permite criar públicos de publicidade. Consulte nossa <a style="color:#b9ff66;text-decoration:underline" href="https://painel.yorbizz.com.br/privacidade/">política de privacidade</a>. Você pode navegar sem aceitar cookies opcionais.</p><p>'+ (ADVANCED_GOOGLE?'O Google pode receber sinais limitados sem cookies quando o consentimento é negado. ':'') +'Você pode alterar sua decisão a qualquer momento. Contato: <a style="color:#b9ff66;text-decoration:underline" href="https://wa.me/5532991552414">Falar com a Yorbizz</a>.</p><label><input type="checkbox" id="yb-analytics"> Análise de acessos</label><label><input type="checkbox" id="yb-ads"> Publicidade e medição de campanhas</label><div class="yb-actions"><button type="button" class="yb-text" data-choice="none">Recusar opcionais</button><button type="button" data-choice="save">Salvar escolhas</button><button type="button" class="yb-text" data-choice="close">Fechar</button></div>';
     document.body.appendChild(details);
     var an=details.querySelector('#yb-analytics'), ad=details.querySelector('#yb-ads'), opener=null;
     function openDetails(source){opener=source;an.checked=!!(choice&&choice.analytics);ad.checked=!!(choice&&choice.ads);details.hidden=false;an.focus();}
