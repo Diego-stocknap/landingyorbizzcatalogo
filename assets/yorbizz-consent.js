@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var key = 'yorbizz_consent_v1', attrKey = 'yorbizz_attribution';
-  // Ativar somente depois de revisar a base legal e as tags do GTM.
-  var ADVANCED_GOOGLE = false;
+  // Google Consent Mode avançado: tags Google respeitam os estados de consentimento.
+  var ADVANCED_GOOGLE = true;
   var choice = null, loaded = false, ready = false, originals = new Map();
   try {
     var p = JSON.parse(localStorage.getItem(key) || 'null');
